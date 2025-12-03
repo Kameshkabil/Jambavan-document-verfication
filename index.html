@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Patta Document Verification — Smart Dashboard</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- PRINT CSS -->
+  <style>
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: absolute; top: 0; left: 0; width: 100%; padding: 20px; background: white; }
+
+      table, th, td { border: 1px solid #000 !important; border-collapse: collapse !important; }
+      th { background: #000 !important; color: #fff !important; }
+      td, th { padding: 6px !important; font-size: 13px !important; }
+
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">🏛️</div>
+    <div class="brand-text">
+      <div class="brand-title">Jambavan</div>
+      <div class="brand-sub">Land Docs Verification</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <button class="nav-item active" id="menu-patta" onclick="showForm()">Patta Documents Verification</button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <small>© 2025 Jambavan LandVerify</small>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div class="top-left">
+      <h1>Patta Document Verification</h1>
+      <p class="subtitle">Data entry & verification • Generate official PDF report</p>
+    </div>
+  </header>
+
+  <section class="page-body">
+
+    <!-- FORM CARD -->
+    <div class="card form-card" id="formCard">
+      <div class="card-head">
+        <h2>Enter Document Details</h2>
+        <p class="muted">Fill the fields and click <strong>Add Row</strong>.</p>
+      </div>
+
+      <form id="entryForm" onsubmit="return false;">
+        <div class="grid">
+          <div class="field">
+            <label>Document Number</label>
+            <input id="docNo" type="text" placeholder="e.g. DOC12345" />
+          </div>
+
+          <div class="field">
+            <label>Survey Number</label>
+            <input id="surveyNo" type="text" placeholder="e.g. SVY67890" />
+          </div>
+
+          <div class="field">
+            <label>From Person</label>
+            <input id="fromPerson" type="text" placeholder="e.g. John Doe" />
+          </div>
+
+          <div class="field">
+            <label>To Person</label>
+            <input id="toPerson" type="text" placeholder="e.g. Jane Doe" />
+          </div>
+
+          <div class="field full">
+            <label>Registered Date</label>
+            <input id="regDate" type="date" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" onclick="onAddRow()">Add / Update Row</button>
+          <button class="btn secondary" onclick="onClearForm()">Clear</button>
+          <button class="btn danger" onclick="onCancel()">Cancel All</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- PREVIEW CARD -->
+    <div class="card preview-card hidden" id="previewCard">
+      <div class="preview-head">
+        <div>
+          <h3>Document Preview</h3>
+          <p class="muted">Verify rows below and download PDF.</p>
+        </div>
+
+        <div>
+          <button class="btn download" onclick="downloadPdf()">Download PDF</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" id="previewTableWrap"></div>
+    </div>
+
+  </section>
+</div>
+
+<!-- PRINT AREA -->
+<div id="printArea" style="display:none;"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
